@@ -59,16 +59,16 @@ jobs:
 
           echo ""
           echo "=== flake8 ==="
-          find . -name "*.py" -not -path "./.git/*" | \
-            xargs flake8 --max-line-length=120 \
+          find . -name "*.py" -not -path "./.git/*" -print0 | \
+            xargs -0 flake8 --max-line-length=120 \
               --ignore=E501,W503,E302,E303,E501,W291,W293 \
               --statistics || true
 
       - name: bandit — security scan
         run: |
           echo "=== bandit security scan ==="
-          find . -name "*.py" -not -path "./.git/*" | \
-            xargs bandit -ll -q 2>&1 | grep -v "^$" || true
+          find . -name "*.py" -not -path "./.git/*" -print0 | \
+            xargs -0 bandit -ll -q 2>&1 | grep -v "^$" || true
           echo "Security scan complete (low-severity findings expected in lab scripts)"
 
   # ── Job 3: YAML Validation ──────────────────────────────────────────────────
@@ -93,7 +93,7 @@ jobs:
           find . \( -name "*.yml" -o -name "*.yaml" \) \
             -not -path "./.git/*" \
             -not -path "./.github/*" | while read -r f; do
-              if yamllint -d relaxed "$f" 2>&1 | grep -v "^$" | grep -q "error"; then
+              if yamllint -d relaxed "$f" 2>&1 | grep -v "^$" | grep "error" >/dev/null; then
                 echo "  ✗ $f"
                 yamllint -d relaxed "$f"
               else
@@ -214,9 +214,9 @@ jobs:
           echo "Total files:   $(find . -not -path './.git/*' -type f | wc -l)"
           echo "Shell scripts: $(find . -name '*.sh' | wc -l)"
           echo "Python files:  $(find . -name '*.py' | wc -l)"
-          echo "YAML/JSON:     $(find . \( -name '*.yml' -o -name '*.yaml' -o -name '*.json' \) | grep -v .git | wc -l)"
+          echo "YAML/JSON:     $(find . \( -name '*.yml' -o -name '*.yaml' -o -name '*.json' \) | grep -vc "^\./\.git/")"
           echo "Markdown docs: $(find . -name '*.md' | wc -l)"
-          echo "Total lines:   $(find . -not -path './.git/*' -type f | xargs wc -l 2>/dev/null | tail -1 | awk '{print $1}')"
+          echo "Total lines:   $(find . -not -path './.git/*' -type f -print0 | xargs -0 wc -l 2>/dev/null | tail -1 | awk '{print $1}')"
 
   # ── Job 5: Secret Scan ──────────────────────────────────────────────────────
   secret-scan:

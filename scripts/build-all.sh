@@ -35,7 +35,7 @@ case "$MODE" in
         vagrant up
 
         step "Running Post-Build Health Verification"
-        ./scripts/health-check.sh
+        bash ./scripts/health-check.sh
         ;;
 
     --profile)
@@ -62,7 +62,7 @@ case "$MODE" in
 
     --check)
         step "Running Lab Health Verification"
-        ./scripts/health-check.sh
+        bash ./scripts/health-check.sh
         ;;
 
     --help|-h)

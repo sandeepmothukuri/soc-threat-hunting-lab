@@ -360,7 +360,9 @@ sudo ./04-osquery/install-osquery.sh
 
 # Deploy Velociraptor Client Agent
 # (Generate client.config.yaml on the Velociraptor server: velociraptor --config /etc/velociraptor/server.config.yaml config client > /tmp/client.config.yaml)
-sudo ./03-velociraptor/install-client.sh /path/to/client.config.yaml
+# After provisioning, transfer the server-issued client file privately to the target.
+# Keep it outside the repository and the shared Vagrant folder.
+sudo bash ./03-velociraptor/install-client.sh /path/to/client.config.yaml
 
 # Verify agents
 systemctl status osqueryd
