@@ -39,8 +39,8 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo MONITOR_IFACE=eth2 ./01-zeek-rita/install-zeek.sh
-      sudo ./01-zeek-rita/install-rita.sh
+      sudo MONITOR_IFACE=eth2 bash ./01-zeek-rita/install-zeek.sh
+      sudo bash ./01-zeek-rita/install-rita.sh
     SHELL
   end
 
@@ -64,7 +64,7 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo CAPTURE_IFACE=eth2 PCAP_DIR=/data/pcap ./02-arkime/install-arkime.sh
+      sudo CAPTURE_IFACE=eth2 PCAP_DIR=/data/pcap bash ./02-arkime/install-arkime.sh
     SHELL
   end
 
@@ -86,7 +86,7 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo SERVER_IP=192.168.50.30 ./03-velociraptor/install-velociraptor.sh
+      sudo SERVER_IP=192.168.50.30 bash ./03-velociraptor/install-velociraptor.sh
     SHELL
   end
 
@@ -107,8 +107,8 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo ./04-osquery/install-osquery.sh
-      sudo VELOCIRAPTOR_SERVER=192.168.50.30 ./03-velociraptor/install-client.sh
+      sudo bash ./04-osquery/install-osquery.sh
+      echo "Enroll the client separately with the server-issued configuration (see README)."
     SHELL
   end
 
@@ -130,7 +130,7 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo MISP_IP=192.168.60.10 ./05-misp/install-misp.sh
+      sudo MISP_IP=192.168.60.10 bash ./05-misp/install-misp.sh
     SHELL
   end
 
@@ -153,7 +153,7 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo HIVE_IP=192.168.60.20 ./06-thehive/install-thehive.sh
+      sudo HIVE_IP=192.168.60.20 bash ./06-thehive/install-thehive.sh
     SHELL
   end
 
@@ -175,7 +175,7 @@ Vagrant.configure("2") do |config|
       set -e
       export DEBIAN_FRONTEND=noninteractive
       cd /vagrant
-      sudo SHUFFLE_IP=192.168.60.30 ./07-shuffle/install-shuffle.sh
+      sudo SHUFFLE_IP=192.168.60.30 bash ./07-shuffle/install-shuffle.sh
     SHELL
   end
 
